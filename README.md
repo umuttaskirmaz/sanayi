@@ -1,6 +1,6 @@
-# Sanayi Ağı — Usta Stok ve Parça Paylaşım Sistemi
+# Sanayi Esnaf Sistemi
 
-MBP 207 Görsel Programlama · Dönem Sonu Projesi
+MBP 207 Görsel Programlama · Dönem Sonu Projesi · **Grup G35**
 
 ## Projenin amacı
 
@@ -11,13 +11,13 @@ Kimsede bulunamayan parçalar **Arananlar Panosu**'na ilan olarak yazılır.
 
 ## Grup üyeleri ve görev dağılımı
 
-| Üye | GitHub kullanıcı adı | Sorumlu olduğu sınıflar / dosyalar |
-|---|---|---|
-| _Ad Soyad_ | _kullanici_adi_ | _örn. servis.py — ... sınıfı_ |
-| _Ad Soyad_ | _kullanici_adi_ | _..._ |
-| _Ad Soyad_ | _kullanici_adi_ | _..._ |
+| Üye | Öğrenci no | GitHub kullanıcı adı | Sorumlu olduğu sınıflar / dosyalar |
+|---|---|---|---|
+| Umut Kadir Taşkırmaz | 20242425043 | [umuttaskirmaz](https://github.com/umuttaskirmaz) | `veritabani.py` (VeriTabani), `kayit.py` (Kayit), arayüz (`gui/`) |
+| Ahmet Lezgi Özkaya | 20242425056 | _eklenecek_ | `usta.py` (Usta), `parca.py` (Parca), `ilan.py` (Ilan) |
+| Esat Seyhan Tüzer | 20242425045 | [EsatSeyhanTuzer](https://github.com/EsatSeyhanTuzer) | `talep.py` (Talep, OduncTalebi, SatisTalebi), `servis.py` (SanayiServisi) |
 
-**GitHub deposu:** _https://github.com/..._
+**GitHub deposu:** https://github.com/umuttaskirmaz/sanayi
 
 ## Ekranlar
 

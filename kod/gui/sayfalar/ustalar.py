@@ -8,7 +8,7 @@ from gui.sayfalar.temel import Sayfa
 
 class UstalarSayfasi(Sayfa):
     BASLIK = "Ustalar"
-    ALT_BASLIK = "Sanayi Ağı'ndaki tüm dükkânlar"
+    ALT_BASLIK = "Sanayideki tüm dükkânlar"
 
     def kur(self):
         ttk.Button(self.ust_sag, text="+ Dükkân ekle", style="Vurgu.TButton",

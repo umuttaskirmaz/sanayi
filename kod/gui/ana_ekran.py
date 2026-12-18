@@ -49,7 +49,7 @@ class AnaEkran(tk.Frame):
         yan.pack(side="left", fill="y")
         yan.pack_propagate(False)
 
-        tk.Label(yan, text="⚙  SANAYİ AĞI", bg=RENK["yan"], fg="white",
+        tk.Label(yan, text="⚙  SANAYİ ESNAF", bg=RENK["yan"], fg="white",
                  font=(FONT, 14, "bold"), anchor="w", padx=22).pack(fill="x", pady=(24, 18))
 
         kimlik = tk.Frame(yan, bg=RENK["yan_hover"], padx=16, pady=12)

@@ -12,7 +12,7 @@ class Uygulama:
         self.servis = servis
         self.aktif_usta = None
         self.kok = tk.Tk()
-        self.kok.title("Sanayi Ağı — Usta Stok ve Parça Paylaşımı")
+        self.kok.title("Sanayi Esnaf Sistemi — G35")
         self.kok.geometry("1200x740")
         self.kok.minsize(1020, 640)
         stil_kur(self.kok)

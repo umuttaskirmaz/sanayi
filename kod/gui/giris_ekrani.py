@@ -25,7 +25,7 @@ class GirisEkrani(tk.Frame):
 
         tk.Label(ic, text="⚙", bg=RENK["yan"], fg=RENK["vurgu"],
                  font=(FONT, 40)).pack(anchor="w")
-        tk.Label(ic, text="SANAYİ AĞI", bg=RENK["yan"], fg="white",
+        tk.Label(ic, text="SANAYİ ESNAF\nSİSTEMİ", justify="left", bg=RENK["yan"], fg="white",
                  font=(FONT, 26, "bold")).pack(anchor="w")
         tk.Label(ic, text="Sanayi sitesinin ortak deposu", bg=RENK["yan"], fg=RENK["yan_yazi"],
                  font=(FONT, 12)).pack(anchor="w", pady=(0, 28))
