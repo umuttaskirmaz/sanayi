@@ -1,0 +1,79 @@
+"""Arananlar Panosu: sanayide bulunamayan parçalar için ilan ver."""
+from gui.alanlar import ILAN_ALANLARI
+from gui.ortak import (Kart, Sayfa, Tablo, al, bilgi, dugme, dugme_satiri, form_ac, guvenli,
+                       onayla)
+from gui.stil import RENK
+
+
+class PanoSayfasi(Sayfa):
+    BASLIK = "Arananlar Panosu"
+    ALT_BASLIK = "Kimsede bulunamayan parçalar · turuncu satırlar senin ilanların"
+
+    def kur(self):
+        self.ust_sag.addWidget(dugme("+ İlan ver", "vurgu", self._ekle))
+        kart = Kart()
+        self.tablo = Tablo([("Tarih", 125, "sol"), ("Dükkân", 170, "sol"),
+                            ("Aranan parça", 230, "sol"), ("Açıklama", 0, "sol")])
+        self.tablo.cift_tiklaninca(self._mesaj)
+        kart.icerik.addWidget(self.tablo)
+        kart.icerik.addLayout(dugme_satiri(
+            dugme("✉  Bende var, yaz", "vurgu", self._mesaj),
+            dugme("Düzenle", None, self._duzenle),
+            dugme("Kaldır", "tehlike", self._sil)))
+        self.govde.addWidget(kart, 1)
+
+    def yenile(self):
+        _, ilanlar = guvenli(self, self.servis.ilan_listele)
+        self.tablo.doldur(ilanlar, lambda i: (
+            str(al(i, "tarih"))[:16], al(i, "dukkan_adi"), al(i, "aranan"), al(i, "aciklama")),
+            renk=lambda i: RENK["vurgu_koyu"] if i.sahibi_mi(self.usta_id) else None,
+            bos_mesaj="Panoda ilan yok.")
+
+    def _secili(self):
+        ilan = self.tablo.secili()
+        if ilan is None:
+            bilgi(self, "İlan seçilmedi", "Önce listeden bir ilan seçin.")
+        return ilan
+
+    def _ekle(self):
+        veri = form_ac(self, "Arananlar panosuna ilan", ILAN_ALANLARI, kaydet_metni="Yayınla")
+        if veri is None:
+            return
+        basarili, _ = guvenli(self, self.servis.ilan_ekle, usta_id=self.usta_id, **veri)
+        if basarili:
+            self.yenile()
+            self.bildir("İlan panoya asıldı.")
+
+    def _duzenle(self):
+        ilan = self._secili()
+        if ilan is None:
+            return
+        veri = form_ac(self, "İlanı düzenle", ILAN_ALANLARI, baslangic=ilan)
+        if veri is None:
+            return
+        basarili, _ = guvenli(self, self.servis.ilan_guncelle, ilan_id=al(ilan, "id"),
+                              usta_id=self.usta_id, **veri)
+        if basarili:
+            self.yenile()
+            self.bildir("İlan güncellendi.")
+
+    def _sil(self):
+        ilan = self._secili()
+        if ilan is None:
+            return
+        if not onayla(self, "İlanı kaldır", f"“{al(ilan, 'aranan')}” ilanı panodan kaldırılsın mı?"):
+            return
+        basarili, _ = guvenli(self, self.servis.ilan_sil, ilan_id=al(ilan, "id"), usta_id=self.usta_id)
+        if basarili:
+            self.yenile()
+            self.bildir("İlan kaldırıldı.")
+
+    def _mesaj(self):
+        ilan = self._secili()
+        if ilan is None:
+            return
+        if ilan.sahibi_mi(self.usta_id):
+            bilgi(self, "Senin ilanın", "Bu ilanı sen verdin.")
+            return
+        self.ana.goster("mesajlar", diger_usta_id=al(ilan, "usta_id"),
+                        taslak=f"Merhaba, panodaki “{al(ilan, 'aranan')}” ilanın için yazıyorum. ")
