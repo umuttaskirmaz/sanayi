@@ -1,5 +1,5 @@
 -- =====================================================================
---  SANAYİ AĞI — veri tabanı şeması, örnek veri ve temel sorgular (SQLite)
+--  SANAYİ ESNAF SİSTEMİ — veri tabanı şeması, örnek veri ve temel sorgular (SQLite)
 --  Not: SQLite'ta yabancı anahtarlar her bağlantıda açılmalıdır:
 --       PRAGMA foreign_keys = ON;
 -- =====================================================================
@@ -57,6 +57,31 @@ CREATE TABLE IF NOT EXISTS ilanlar (
     tarih     TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
 );
 
+-- Esnaf arası mesajlaşma
+CREATE TABLE IF NOT EXISTS mesajlar (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    gonderen_usta_id  INTEGER NOT NULL REFERENCES ustalar(id) ON DELETE CASCADE,
+    alici_usta_id     INTEGER NOT NULL REFERENCES ustalar(id) ON DELETE CASCADE,
+    metin             TEXT    NOT NULL,
+    okundu            INTEGER NOT NULL DEFAULT 0 CHECK (okundu IN (0, 1)),
+    tarih             TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
+    CHECK (gonderen_usta_id <> alici_usta_id)
+);
+
+-- Esnaf arası cari hesap: BORC = borçlu, alacaklıya borçlandı; ODEME = borçlu, alacaklıya ödedi.
+-- Satış ayırtması onaylanınca talep_id dolu bir BORC kaydı otomatik eklenir.
+CREATE TABLE IF NOT EXISTS hesap_hareketleri (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    alacakli_usta_id  INTEGER NOT NULL REFERENCES ustalar(id) ON DELETE CASCADE,
+    borclu_usta_id    INTEGER NOT NULL REFERENCES ustalar(id) ON DELETE CASCADE,
+    tur               TEXT    NOT NULL CHECK (tur IN ('BORC', 'ODEME')),
+    tutar             REAL    NOT NULL CHECK (tutar > 0),
+    aciklama          TEXT,
+    talep_id          INTEGER REFERENCES talepler(id) ON DELETE SET NULL,
+    tarih             TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
+    CHECK (alacakli_usta_id <> borclu_usta_id)
+);
+
 CREATE INDEX IF NOT EXISTS ix_parcalar_usta   ON parcalar(usta_id);
 CREATE INDEX IF NOT EXISTS ix_talepler_parca  ON talepler(parca_id);
 CREATE INDEX IF NOT EXISTS ix_talepler_isteyen ON talepler(isteyen_usta_id);
@@ -100,6 +125,18 @@ INSERT INTO ilanlar (usta_id, aranan, aciklama, tarih) VALUES
  (3, 'Opel Astra J sol ayna camı',  'Isıtmalı model, acil',          '2026-12-11 12:00'),
  (2, 'Turbo hortumu',               'Peugeot 301 1.6 HDi, 2017',     '2026-12-10 08:45'),
  (1, 'Cam kaldırma motoru',          'Doblo sağ ön',                  '2026-12-09 17:10');
+
+INSERT INTO mesajlar (gonderen_usta_id, alici_usta_id, metin, okundu, tarih) VALUES
+ (2, 1, 'Usta selam, Clio''nun şarj dinamosu sende var mı?', 1, '2026-12-11 09:05'),
+ (1, 2, 'Bir tane kaldı, öğleden sonra gel al.',               1, '2026-12-11 09:12'),
+ (2, 1, 'Tamamdır, 3 gibi geliyorum.',                         0, '2026-12-11 09:15'),
+ (4, 1, 'Balata parası hesaba yazıldı, hafta sonu öderim.',    0, '2026-12-12 17:40');
+
+INSERT INTO hesap_hareketleri (alacakli_usta_id, borclu_usta_id, tur, tutar, aciklama, tarih) VALUES
+ (4, 1, 'BORC',  1700, '2 adet ön balata',  '2026-12-06 11:00'),
+ (4, 1, 'ODEME', 1000, 'Nakit',             '2026-12-09 18:30'),
+ (1, 2, 'BORC',  2890, '1 adet akü 72 Ah',  '2026-12-08 16:25'),
+ (1, 3, 'BORC',   640, 'Buji takımı',       '2026-12-04 10:00');
 
 -- ---------------------------------------------------------------------
 -- 3) UYGULAMANIN KULLANDIĞI TEMEL SORGULAR  (? = parametre)
@@ -166,3 +203,41 @@ SELECT id, ad_soyad, dukkan_adi, uzmanlik, telefon, adres FROM ustalar ORDER BY 
 -- INSERT INTO ilanlar (usta_id, aranan, aciklama) VALUES (?, ?, ?);
 -- UPDATE ilanlar SET aranan = ?, aciklama = ? WHERE id = ?;
 -- DELETE FROM ilanlar WHERE id = ?;
+
+-- [MESAJ] Gönder
+-- INSERT INTO mesajlar (gonderen_usta_id, alici_usta_id, metin) VALUES (?, ?, ?);
+-- [MESAJ] İki dükkân arasındaki konuşma (eskiden yeniye)
+-- SELECT * FROM mesajlar
+-- WHERE (gonderen_usta_id = ? AND alici_usta_id = ?) OR (gonderen_usta_id = ? AND alici_usta_id = ?)
+-- ORDER BY tarih, id;
+-- [MESAJ] Konuşma açılınca gelen mesajları okundu yap
+-- UPDATE mesajlar SET okundu = 1 WHERE alici_usta_id = ? AND gonderen_usta_id = ?;
+-- [MESAJ] Sil
+-- DELETE FROM mesajlar WHERE id = ?;
+
+-- [HESAP] Bir dükkânın tüm hareketleri (dükkân adlarıyla)
+-- SELECT h.*, a.dukkan_adi AS alacakli_dukkan, b.dukkan_adi AS borclu_dukkan
+-- FROM hesap_hareketleri h
+-- JOIN ustalar a ON a.id = h.alacakli_usta_id
+-- JOIN ustalar b ON b.id = h.borclu_usta_id
+-- WHERE h.alacakli_usta_id = ? OR h.borclu_usta_id = ?
+-- ORDER BY h.tarih DESC;
+-- [HESAP] Hareket ekle / güncelle / sil
+-- INSERT INTO hesap_hareketleri (alacakli_usta_id, borclu_usta_id, tur, tutar, aciklama) VALUES (?, ?, ?, ?, ?);
+-- UPDATE hesap_hareketleri SET tutar = ?, aciklama = ? WHERE id = ?;
+-- DELETE FROM hesap_hareketleri WHERE id = ?;
+-- [HESAP] Satış onayı: üç işlem tek transaction içinde
+-- BEGIN;
+--   UPDATE talepler SET durum = 'ONAYLANDI' WHERE id = ?;
+--   UPDATE parcalar SET adet = ? WHERE id = ?;
+--   INSERT INTO hesap_hareketleri (alacakli_usta_id, borclu_usta_id, tur, tutar, aciklama, talep_id)
+--   VALUES (?, ?, 'BORC', ?, ?, ?);
+-- COMMIT;
+-- [HESAP] İki dükkân arasındaki bakiye (+ ise ikinci dükkân birinciye borçlu)
+-- SELECT COALESCE(SUM(CASE
+--          WHEN alacakli_usta_id = ? AND tur = 'BORC'  THEN  tutar
+--          WHEN alacakli_usta_id = ? AND tur = 'ODEME' THEN -tutar
+--          WHEN borclu_usta_id   = ? AND tur = 'BORC'  THEN -tutar
+--          ELSE tutar END), 0)
+-- FROM hesap_hareketleri
+-- WHERE (alacakli_usta_id = ? AND borclu_usta_id = ?) OR (alacakli_usta_id = ? AND borclu_usta_id = ?);
