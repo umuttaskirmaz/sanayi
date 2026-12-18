@@ -1,0 +1,2 @@
+# Harici kütüphane yok: arayüz Python ile gelen tkinter/ttk, veri tabanı sqlite3 kullanır.
+# Python 3.10+ yeterli.
