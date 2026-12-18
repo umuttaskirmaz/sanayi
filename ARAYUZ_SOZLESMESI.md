@@ -1,98 +1,67 @@
-# Arayüz Sözleşmesi — GUI'nin back end'den beklediği metotlar
+# Arayüz Sözleşmesi — GUI'nin SanayiServisi'nden çağırdığı metotlar
 
-Arayüz (`kod/gui/`) **tek bir servis nesnesiyle** konuşur: `main.py` içinde
-`SanayiServisi(vt)` olarak oluşturulan nesne (`kod/servis.py`). Bu dosya
-**hangi metot adı, hangi parametre, ne döndürür** sorusunu cevaplar.
+Arayüz (`kod/gui/`) yalnızca `SanayiServisi` nesnesiyle konuşur (`kod/servis.py`).
+Bütün çağrılar **anahtar kelimeli argümanlarla** yapılır (`servis.parca_sil(parca_id=5)`).
+İş kuralı bozulunca servis `ValueError("Türkçe mesaj")` fırlatır; arayüz bunu `gui/ortak.py`
+içindeki `guvenli()` ile yakalayıp uyarı penceresinde gösterir.
 
-## Genel kurallar
-
-- Arayüz bütün metotları **anahtar kelimeli argümanlarla** çağırır
-  (`servis.parca_sil(parca_id=5)`). Parametre adları aşağıdakiyle aynı olmalı.
-- Liste döndüren metotlar bir **liste** döndürür. Listedeki her kayıt şunlardan biri olabilir;
-  arayüz üçünü de okur:
-  - `dict` → `{"id": 1, "ad": "..."}`
-  - `sqlite3.Row`
-  - kendi model nesneniz → alan adları **attribute veya `@property`** olarak erişilebilir olmalı
-    (`parca.ad`, `parca.adet` ...)
-- **İş kuralı ihlalinde `ValueError("Türkçe, anlaşılır mesaj")` fırlatın.** Arayüz bunu
-  yakalar ve mesajı kullanıcıya uyarı penceresinde gösterir. `sqlite3.Error` da yakalanır.
-- Form yalnızca biçimi denetler: zorunlu alan boş mu, sayı alanı sayı mı. **`int`/`float`
-  dönüşümü yapılmış** değerler gelir. Geri kalan bütün doğrulama (negatif adet, yetersiz
-  stok, telefon biçimi, kendi parçasını isteme vb.) sizin işinizdir.
-- Henüz yazmadığınız bir metot `NotImplementedError` fırlatırsa arayüz "Henüz hazır değil"
-  der, çökmez. Geliştirirken işinize yarar.
-
-## Kayıt alanları
-
-| Kayıt | Alanlar |
-|---|---|
-| **Usta** | `id, ad_soyad, dukkan_adi, uzmanlik, telefon, adres` |
-| **Parça** | `id, usta_id, kod, ad, kategori, uyumlu_arac, adet, min_stok, fiyat` |
-| **Parça (arama sonucu)** | Parça alanları + `dukkan_adi, ad_soyad, telefon` (sahibi olan dükkânın) |
-| **Talep** | `id, parca_id, parca_ad, parca_kod, isteyen_usta_id, isteyen_dukkan, veren_usta_id, veren_dukkan, adet, tur, durum, aciklama, tarih` |
-| **İlan** | `id, usta_id, dukkan_adi, telefon, aranan, aciklama, tarih` |
-
-Sabit değerler:
-- `tur`: `"ODUNC"` veya `"SATIS"`
-- `durum`: `"BEKLIYOR"`, `"ONAYLANDI"`, `"REDDEDILDI"`, `"IADE_EDILDI"`
-
-## Metotlar
-
-### Ustalar (Giriş ekranı, Ustalar sayfası)
+## Ustalar
 | Metot | Döndürür |
 |---|---|
-| `usta_listele()` | Usta listesi |
-| `usta_ekle(dukkan_adi, ad_soyad, uzmanlik, telefon, adres)` | önemsiz |
-| `usta_guncelle(usta_id, dukkan_adi, ad_soyad, uzmanlik, telefon, adres)` | önemsiz |
-| `usta_sil(usta_id)` | önemsiz |
+| `usta_listele()` | `[Usta]` |
+| `usta_ekle(dukkan_adi, ad_soyad, uzmanlik, telefon, adres)` | `Usta` |
+| `usta_guncelle(usta_id, dukkan_adi, ad_soyad, uzmanlik, telefon, adres)` | `Usta` |
+| `usta_sil(usta_id)` | – |
 
-### Parçalar (Stoğum, Panel)
+## Parçalar
 | Metot | Döndürür |
 |---|---|
-| `parca_listele(usta_id)` | O dükkânın parça listesi |
-| `parca_ekle(usta_id, kod, ad, kategori, uyumlu_arac, adet, min_stok, fiyat)` | önemsiz |
-| `parca_guncelle(parca_id, kod, ad, kategori, uyumlu_arac, adet, min_stok, fiyat)` | önemsiz |
-| `parca_sil(parca_id)` | önemsiz |
-| `kritik_parcalar(usta_id)` | Kritik seviyedeki parçalar (kritik tanımı sizin) |
-| `stok_degeri(usta_id)` | Sayı (₺) |
+| `parca_listele(usta_id)` | `[Parca]` |
+| `parca_ekle(usta_id, kod, ad, kategori, uyumlu_arac, adet, min_stok, fiyat)` | `Parca` |
+| `parca_guncelle(parca_id, kod, ad, kategori, uyumlu_arac, adet, min_stok, fiyat)` | `Parca` |
+| `parca_sil(parca_id)` | – |
+| `kritik_parcalar(usta_id)` | `[Parca]` |
+| `stok_degeri(usta_id)` | `float` |
+| `parca_ara(metin, kategori, haric_usta_id)` | `[Parca]` (sahibinin `dukkan_adi`, `telefon` bilgisiyle) |
 
-### Sanayi Ağı
+## Ayırtmalar (talepler)
 | Metot | Döndürür |
 |---|---|
-| `parca_ara(metin, kategori, haric_usta_id)` | Arama sonucu listesi. `metin` boş string olabilir (= hepsi), `kategori` `None` olabilir (= tüm kategoriler). `haric_usta_id` aktif dükkândır; kendi parçaları sonuçta çıkmamalı. |
+| `talep_olustur(isteyen_usta_id, parca_id, adet, tur, aciklama)` | `OduncTalebi` / `SatisTalebi` |
+| `gelen_talepler(usta_id)` / `giden_talepler(usta_id)` | `[Talep]` |
+| `talep_onayla(talep_id)` | stok düşer; satışsa otomatik borç kaydı |
+| `talep_reddet(talep_id)` | – |
+| `talep_iade_et(talep_id)` | sadece onaylanmış ödünç; stok geri eklenir |
+| `talep_sil(talep_id, usta_id)` | sadece isteyen, onaylanmamış istek |
 
-### Talepler (Sanayi Ağı, Talepler, Panel)
+`tur`: `"ODUNC"` / `"SATIS"` · `durum`: `"BEKLIYOR"`, `"ONAYLANDI"`, `"REDDEDILDI"`, `"IADE_EDILDI"`
+
+## Mesajlar
 | Metot | Döndürür |
 |---|---|
-| `talep_olustur(isteyen_usta_id, parca_id, adet, tur, aciklama)` | önemsiz |
-| `gelen_talepler(usta_id)` | Parçası bu dükkâna ait talepler |
-| `giden_talepler(usta_id)` | Bu dükkânın gönderdiği talepler |
-| `talep_onayla(talep_id)` | önemsiz |
-| `talep_reddet(talep_id)` | önemsiz |
-| `talep_iade_et(talep_id)` | önemsiz |
-| `talep_sil(talep_id, usta_id)` | önemsiz (`usta_id` = silmek isteyen dükkân) |
+| `mesaj_gonder(gonderen_usta_id, alici_usta_id, metin)` | `Mesaj` |
+| `konusmalar(usta_id)` | `[Konusma]` (son mesajı en yeni olan önce) |
+| `konusma_mesajlari(usta_id, diger_usta_id)` | `[Mesaj]`; gelenler okundu sayılır |
+| `okunmamis_mesaj_sayisi(usta_id)` | `int` |
+| `mesaj_sil(mesaj_id, usta_id)` | sadece gönderen silebilir |
 
-### Arananlar Panosu
+## Hesaplar
 | Metot | Döndürür |
 |---|---|
-| `ilan_listele()` | İlan listesi |
-| `ilan_ekle(usta_id, aranan, aciklama)` | önemsiz |
-| `ilan_guncelle(ilan_id, usta_id, aranan, aciklama)` | önemsiz (`usta_id` = düzenlemek isteyen dükkân) |
-| `ilan_sil(ilan_id, usta_id)` | önemsiz |
+| `cari_hesaplar(usta_id)` | `[CariHesap]` |
+| `cari_hesap(usta_id, diger_usta_id)` | `CariHesap` |
+| `hesap_toplamlari(usta_id)` | `(toplam_alacak, toplam_borc)` |
+| `hareket_ekle(usta_id, diger_usta_id, islem, tutar, aciklama)` | `BorcKaydi` / `OdemeKaydi` |
+| `hareket_guncelle(hareket_id, usta_id, tutar, aciklama)` | otomatik (satış) kayıtları değiştirilemez |
+| `hareket_sil(hareket_id, usta_id)` | aynı kural |
 
-## Arayüzün kullanıcıya söylediği davranışlar
+`islem`: `"BORC_YAZ"`, `"ODEME_ALDIM"`, `"BORCLANDIM"`, `"ODEME_YAPTIM"`.
+Ödeme, kalan borçtan fazla olamaz.
 
-Arayüzdeki mesajlar şu davranışları varsayar; kuralları nasıl kodlayacağınız size kalmış:
-
-- Talep onaylanınca veren dükkânın stoğundan istenen adet düşer.
-- Ödünç talep "İade alındı" yapılınca adet veren dükkânın stoğuna geri eklenir.
-- Parça silinince ona ait talepler de silinir; dükkân silinince parçaları, talepleri, ilanları da.
-- Kendi ilanını / kendi talebini olmayan biri düzenleyip silememeli (ValueError).
-
-## Yönergeden hatırlatma (grup projesi)
-
-- En az **5 kendi sınıfınız** (GUI sınıfları sayılmaz), en az **1 kalıtım**, her sınıfta
-  `__init__`, en az bir sınıfta `@property`/getter-setter.
-- Tüm SQL tek bir sınıfta (`VeriTabani`), **parametreli** sorgularla. Şema ve sorgular
-  `veritabani.sql` dosyasında hazır.
-- Her üye en az bir iş mantığı sınıfını **kendi hesabından commit** ederek yazmalı.
+## Arananlar Panosu
+| Metot | Döndürür |
+|---|---|
+| `ilan_listele()` | `[Ilan]` |
+| `ilan_ekle(usta_id, aranan, aciklama)` | `Ilan` |
+| `ilan_guncelle(ilan_id, usta_id, aranan, aciklama)` | sadece ilan sahibi |
+| `ilan_sil(ilan_id, usta_id)` | sadece ilan sahibi |
