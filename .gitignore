@@ -1,0 +1,7 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+# .db dosyası depoya konmaz, yalnızca teslim zip'ine konur (yönerge Ek A.7)
+*.db
