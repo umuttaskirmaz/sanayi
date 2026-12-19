@@ -9,9 +9,9 @@ esnaf arası hesap takibi sunan masaüstü uygulaması.
 
 | Üye | Öğrenci no | GitHub kullanıcı adı | Sorumlu olduğu sınıflar / dosyalar |
 |---|---|---|---|
-| Umut Kadir Taşkırmaz | 20242425043 | [umuttaskirmaz](https://github.com/umuttaskirmaz) | `VeriTabani` (veritabani.py), `Kayit` (kayit.py), PyQt6 arayüzü (`gui/`), `main.py` |
+| Umut Kadir Taşkırmaz | 20242425043 | [umuttaskirmaz](https://github.com/umuttaskirmaz) | `VeriTabani` (veritabani.py), `Kayit` (kayit.py), `HesapHareketi` + `BorcKaydi` + `OdemeKaydi` + `CariHesap` (hesap.py), PyQt6 arayüzü (`gui/`), `main.py` |
 | Ahmet Lezgi Özkaya | 20242425056 | _eklenecek_ | `Usta` (usta.py), `Parca` (parca.py), `Ilan` (ilan.py), `Mesaj` + `Konusma` (mesaj.py) |
-| Esat Seyhan Tüzer | 20242425045 | [EsatSeyhanTuzer](https://github.com/EsatSeyhanTuzer) | `Talep` + `OduncTalebi` + `SatisTalebi` (talep.py), `HesapHareketi` + `BorcKaydi` + `OdemeKaydi` + `CariHesap` (hesap.py), `SanayiServisi` (servis.py) |
+| Esat Seyhan Tüzer | 20242425045 | [EsatSeyhanTuzer](https://github.com/EsatSeyhanTuzer) | `Talep` + `OduncTalebi` + `SatisTalebi` (talep.py), `SanayiServisi` (servis.py) |
 
 **GitHub deposu:** https://github.com/umuttaskirmaz/sanayi
 
