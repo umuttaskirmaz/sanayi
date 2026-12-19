@@ -49,6 +49,7 @@ Veri tabanını sıfırlamak için `kod/sanayi.db` dosyasını silmeniz yeterlid
 
 | # | Ekran | İşlevi |
 |---|---|---|
+| – | Açılış (intro) | Dönen dişli logo, yükleme çubuğu; tıklanınca geçilir |
 | 1 | Giriş | Dükkân seçimi, yeni dükkân kaydı |
 | 2 | Panel | Parça çeşidi, stok değeri, kritik stok, bekleyen ayırtma, toplam alacak/borç |
 | 3 | Stoğum | Kendi parçalarını ekle / listele / düzenle / sil, süz |
@@ -58,6 +59,8 @@ Veri tabanını sıfırlamak için `kod/sanayi.db` dosyasını silmeniz yeterlid
 | 7 | Hesaplar | Dükkân bazında bakiye, hareketler, borç/ödeme ekle / düzenle / sil |
 | 8 | Arananlar Panosu | İlan ver / düzenle / kaldır, ilan sahibine yaz |
 | 9 | Esnaf Rehberi | Dükkânları ekle / listele / düzenle / sil |
+| – | Giriş animasyonu | Girişten sonra ana ekran açılırken pistonlu, dişlili motor animasyonu |
+| – | Detay pencereleri | Ayırtma isteği, ilan ve parçanın tamamı (uzun notlar dahil) ve işlemleri tek pencerede |
 | – | Form pencereleri | Parça, dükkân, ayırtma, ilan ve hesap hareketi formları |
 
 ## Sınıflar ve OOP
@@ -100,10 +103,12 @@ kod/
   kayit.py, usta.py, parca.py, ilan.py, mesaj.py, talep.py, hesap.py   model sınıfları
   servis.py             SanayiServisi
   gui/                  PyQt6 arayüzü
-    uygulama.py         QApplication, pencere geçişleri
+    uygulama.py         QApplication, intro → giriş → ana pencere geçişleri
+    intro.py            açılış animasyonu
+    cizim.py            QPainter ile çizilen logo, ikonlar, dişli ve motor animasyonu
     giris_penceresi.py  giriş penceresi
     ana_pencere.py      sol menü + sayfalar
-    ortak.py            tablo, kart, form penceresi, hata gösterme
+    ortak.py            tablo, kart, form ve detay penceresi, bildirim balonu, hata gösterme
     alanlar.py          form alan tanımları
     stil.py             renkler ve QSS
     sayfalar/           panel, stok, ag, talepler, mesajlar, hesaplar, pano, ustalar
@@ -120,7 +125,7 @@ Ders sorumlusunun izniyle yapay zekâ kullanılmıştır.
 
 | Araç | Kullanıldığı iş / dosyalar |
 |---|---|
-| Claude (Anthropic) | **Arayüz:** `kod/gui/` altındaki tüm dosyalar (PyQt6 pencereleri, sayfalar, formlar, stil). |
+| Claude (Anthropic) | **Arayüz:** `kod/gui/` altındaki tüm dosyalar (PyQt6 pencereleri, sayfalar, formlar, detay pencereleri, stil, açılış ve motor animasyonları, logo ve ikon çizimleri). |
 | Claude (Anthropic) | **Back end:** `veritabani.py`, `kayit.py`, `usta.py`, `parca.py`, `ilan.py`, `mesaj.py`, `talep.py`, `hesap.py`, `servis.py`, `main.py` (sınıflar, kalıtım, doğrulama, iş kuralları). |
 | Claude (Anthropic) | **Veri tabanı:** tablo tasarımı, kısıtlar, örnek veri ve `veritabani.sql`. |
 | Claude (Anthropic) | **Dokümantasyon:** README, `ARAYUZ_SOZLESMESI.md`, `sinif_diyagrami.png`, `ekran_goruntuleri.pdf`, `sunum.pdf`. |
