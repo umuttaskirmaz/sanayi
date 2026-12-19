@@ -60,7 +60,7 @@ class MesajlarSayfasi(Sayfa):
     ALT_BASLIK = "Sanayideki esnafla uygulama içinden yazış"
 
     def kur(self):
-        self.ust_sag.addWidget(dugme("+ Yeni mesaj", "vurgu", self._yeni))
+        self.ust_sag.addWidget(dugme("Yeni mesaj", "vurgu", self._yeni, "mesaj"))
         satir = QHBoxLayout()
         satir.setSpacing(14)
 
@@ -101,7 +101,7 @@ class MesajlarSayfasi(Sayfa):
         self.girdi.setMaxLength(500)
         self.girdi.returnPressed.connect(self._gonder)
         yaz.addWidget(self.girdi, 1)
-        self.gonder_btn = dugme("Gönder  ➤", "vurgu", self._gonder)
+        self.gonder_btn = dugme("Gönder", "vurgu", self._gonder, "ayirt")
         yaz.addWidget(self.gonder_btn)
         sag.icerik.addLayout(yaz)
         satir.addWidget(sag, 1)

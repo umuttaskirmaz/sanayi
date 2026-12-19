@@ -2,7 +2,7 @@
 from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit
 
 from gui.alanlar import AYIRTMA_ALANLARI, KATEGORILER
-from gui.ortak import (Kart, Sayfa, Tablo, al, bilgi, dugme, dugme_satiri, etiket, form_ac,
+from gui.ortak import (Kart, Sayfa, Tablo, al, bilgi, detay_ac, dugme, dugme_satiri, etiket, form_ac,
                        guvenli, para)
 
 
@@ -24,7 +24,7 @@ class AgSayfasi(Sayfa):
             self.kategori.addItem(k, k)
         self.kategori.currentIndexChanged.connect(self.yenile)
         arac.addWidget(self.kategori)
-        arac.addWidget(dugme("Ara", "vurgu", self.yenile))
+        arac.addWidget(dugme("Ara", "vurgu", self.yenile, "ara"))
         arac.addStretch()
         self.ozet = etiket("", "soluk")
         arac.addWidget(self.ozet)
@@ -36,9 +36,10 @@ class AgSayfasi(Sayfa):
         self.tablo.cift_tiklaninca(self._ayirt)
         kart.icerik.addWidget(self.tablo)
         kart.icerik.addLayout(dugme_satiri(
-            dugme("⇄  Parçayı ayırt", "vurgu", self._ayirt),
-            dugme("✉  Dükkâna mesaj at", None, self._mesaj),
-            dugme("Bulamadım, panoya yaz", None, lambda: self.ana.goster("pano"))))
+            dugme("Büyüt", None, self._buyut, "buyut"),
+            dugme("Parçayı ayırt", "vurgu", self._ayirt, "ayirt"),
+            dugme("Dükkâna mesaj at", None, self._mesaj, "mesaj"),
+            dugme("Bulamadım, panoya yaz", None, lambda: self.ana.goster("pano"), "pano")))
         self.govde.addWidget(kart, 1)
 
     def yenile(self):
@@ -57,8 +58,20 @@ class AgSayfasi(Sayfa):
             bilgi(self, "Parça seçilmedi", "Önce listeden bir parça seçin.")
         return parca
 
-    def _ayirt(self):
+    def _buyut(self):
         parca = self._secili()
+        if parca is None:
+            return
+        detay_ac(self, f"{al(parca, 'ad')}  ({al(parca, 'kod')})", ust="Komşu dükkândaki parça",
+                 alanlar=[("Dükkân", al(parca, "dukkan_adi")), ("Usta", al(parca, "ad_soyad")),
+                          ("Telefon", al(parca, "telefon")), ("Kategori", al(parca, "kategori")),
+                          ("Mevcut adet", al(parca, "adet")), ("Birim fiyat", para(al(parca, "fiyat", 0)))],
+                 uzun_baslik="Uyumlu araçlar", uzun_metin=al(parca, "uyumlu_arac") or "Belirtilmemiş.",
+                 dugmeler=[("Parçayı ayırt", "vurgu", "ayirt", lambda: self._ayirt(parca)),
+                           ("Dükkâna mesaj at", None, "mesaj", lambda: self._mesaj(parca))])
+
+    def _ayirt(self, parca=None):
+        parca = parca or self._secili()
         if parca is None:
             return
         aciklama = (f"{al(parca, 'ad')} ({al(parca, 'kod')}) — {al(parca, 'dukkan_adi')}\n"
@@ -72,8 +85,8 @@ class AgSayfasi(Sayfa):
         if basarili:
             self.bildir(f"Ayırtma isteği {al(parca, 'dukkan_adi')} dükkânına gönderildi.")
 
-    def _mesaj(self):
-        parca = self._secili()
+    def _mesaj(self, parca=None):
+        parca = parca or self._secili()
         if parca is not None:
             self.ana.goster("mesajlar", diger_usta_id=al(parca, "usta_id"),
                             taslak=f"Merhaba, {al(parca, 'ad')} ({al(parca, 'kod')}) hakkında yazıyorum. ")

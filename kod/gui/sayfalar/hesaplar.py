@@ -12,12 +12,12 @@ class HesaplarSayfasi(Sayfa):
     ALT_BASLIK = "Esnaf arası borç–alacak takibi · satış onayları otomatik yazılır"
 
     def kur(self):
-        self.ust_sag.addWidget(dugme("+ Hesap hareketi", "vurgu", self._ekle))
+        self.ust_sag.addWidget(dugme("Hesap hareketi", "vurgu", self._ekle, "arti"))
         ozet = QHBoxLayout()
         ozet.setSpacing(12)
-        self.k_alacak = StatKart("Toplam alacağın", RENK["iyi"])
-        self.k_borc = StatKart("Toplam borcun", RENK["kotu"])
-        self.k_net = StatKart("Net durum", RENK["yazi"])
+        self.k_alacak = StatKart("Toplam alacağın", RENK["iyi"], "hesap")
+        self.k_borc = StatKart("Toplam borcun", RENK["kotu"], "hesap")
+        self.k_net = StatKart("Net durum", RENK["yazi"], "panel")
         for kart in (self.k_alacak, self.k_borc, self.k_net):
             ozet.addWidget(kart, 1)
         self.govde.addLayout(ozet)
@@ -39,9 +39,9 @@ class HesaplarSayfasi(Sayfa):
         self.hareketler.cift_tiklaninca(self._duzenle)
         sag.icerik.addWidget(self.hareketler)
         sag.icerik.addLayout(dugme_satiri(
-            dugme("Düzenle", None, self._duzenle),
-            dugme("Sil", "tehlike", self._sil),
-            dugme("✉  Mesaj at", None, self._mesaj)))
+            dugme("Düzenle", None, self._duzenle, "kalem"),
+            dugme("Sil", "tehlike", self._sil, "cop"),
+            dugme("Mesaj at", None, self._mesaj, "mesaj")))
         satir.addWidget(sag, 6)
         self.govde.addLayout(satir, 1)
         self._secili_id = None
@@ -59,9 +59,9 @@ class HesaplarSayfasi(Sayfa):
         hesaplar = hesaplar or []
         alacak = sum(h.bakiye for h in hesaplar if h.bakiye > 0)
         borc = -sum(h.bakiye for h in hesaplar if h.bakiye < 0)
-        self.k_alacak.yaz(para(alacak))
-        self.k_borc.yaz(para(borc))
-        self.k_net.yaz(para(alacak - borc, isaretli=True))
+        self.k_alacak.say(alacak, para)
+        self.k_borc.say(borc, para)
+        self.k_net.say(alacak - borc, lambda v: para(v, isaretli=True))
 
         self.cariler.blockSignals(True)
         self.cariler.doldur(hesaplar, lambda h: (

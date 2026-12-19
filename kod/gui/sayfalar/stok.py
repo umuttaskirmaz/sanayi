@@ -12,11 +12,11 @@ class StokSayfasi(Sayfa):
     ALT_BASLIK = "Rafındaki parçalar · kırmızı satırlar kritik seviyede"
 
     def kur(self):
-        self.ust_sag.addWidget(dugme("+ Parça ekle", "vurgu", self._ekle))
+        self.ust_sag.addWidget(dugme("Parça ekle", "vurgu", self._ekle, "arti"))
         kart = Kart()
         arac = QHBoxLayout()
         self.arama = QLineEdit()
-        self.arama.setPlaceholderText("⌕  Kod, ad, kategori veya araç ile süz")
+        self.arama.setPlaceholderText("Kod, ad, kategori veya araç ile süz")
         self.arama.setFixedWidth(340)
         self.arama.textChanged.connect(self._goster)
         arac.addWidget(self.arama)
@@ -29,8 +29,8 @@ class StokSayfasi(Sayfa):
                             ("Kritik", 60, "orta"), ("Birim fiyat", 110, "sag")])
         self.tablo.cift_tiklaninca(self._duzenle)
         kart.icerik.addWidget(self.tablo)
-        kart.icerik.addLayout(dugme_satiri(dugme("Düzenle", None, self._duzenle),
-                                           dugme("Sil", "tehlike", self._sil)))
+        kart.icerik.addLayout(dugme_satiri(dugme("Düzenle", None, self._duzenle, "kalem"),
+                                           dugme("Sil", "tehlike", self._sil, "cop")))
         self.govde.addWidget(kart, 1)
         self._parcalar = []
 

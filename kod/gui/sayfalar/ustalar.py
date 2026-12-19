@@ -12,11 +12,11 @@ class UstalarSayfasi(Sayfa):
     ALT_BASLIK = "Sanayideki tüm dükkânlar"
 
     def kur(self):
-        self.ust_sag.addWidget(dugme("+ Dükkân ekle", "vurgu", self._ekle))
+        self.ust_sag.addWidget(dugme("Dükkân ekle", "vurgu", self._ekle, "arti"))
         kart = Kart()
         arac = QHBoxLayout()
         self.arama = QLineEdit()
-        self.arama.setPlaceholderText("⌕  Dükkân, usta ya da uzmanlık ara")
+        self.arama.setPlaceholderText("Dükkân, usta ya da uzmanlık ara")
         self.arama.setFixedWidth(320)
         self.arama.textChanged.connect(self._goster)
         arac.addWidget(self.arama)
@@ -27,10 +27,10 @@ class UstalarSayfasi(Sayfa):
         self.tablo.cift_tiklaninca(self._duzenle)
         kart.icerik.addWidget(self.tablo)
         kart.icerik.addLayout(dugme_satiri(
-            dugme("✉  Mesaj at", "vurgu", self._mesaj),
-            dugme("₺  Hesabı gör", None, self._hesap),
-            dugme("Düzenle", None, self._duzenle),
-            dugme("Sil", "tehlike", self._sil)))
+            dugme("Mesaj at", "vurgu", self._mesaj, "mesaj"),
+            dugme("Hesabı gör", None, self._hesap, "hesap"),
+            dugme("Düzenle", None, self._duzenle, "kalem"),
+            dugme("Sil", "tehlike", self._sil, "cop")))
         self.govde.addWidget(kart, 1)
         self._ustalar = []
 
