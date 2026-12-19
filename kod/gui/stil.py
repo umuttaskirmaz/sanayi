@@ -95,6 +95,26 @@ QScrollArea {{ border: none; background: transparent; }}
 #balonBen {{ background: {RENK['secili']}; border-radius: 10px; }}
 #balonO {{ background: white; border: 1px solid {RENK['cizgi']}; border-radius: 10px; }}
 
+#detayBant {{ background: {RENK['baslik_zemin']}; border-bottom: 1px solid {RENK['cizgi']}; }}
+QLabel#detayUst {{ color: {RENK['vurgu']}; font-size: 8pt; font-weight: bold; }}
+QLabel#detayBaslik {{ font-size: 16pt; font-weight: bold; }}
+#detayAlt {{ background: #FAF8F4; border-top: 1px solid {RENK['cizgi']}; }}
+QPlainTextEdit#detayMetin {{
+    background: #FAF8F4; border: 1px solid {RENK['cizgi']}; border-radius: 8px;
+    padding: 10px 12px; font-size: 11pt;
+}}
+#bildirim {{ background: {RENK['yan']}; border-radius: 10px; }}
+QLabel#ipucu {{ color: #8C9396; font-size: 8.5pt; }}
+QPushButton {{ icon-size: 16px; }}
+
+QScrollBar:vertical {{ background: transparent; width: 10px; margin: 2px; }}
+QScrollBar::handle:vertical {{ background: #CFC8BB; border-radius: 4px; min-height: 30px; }}
+QScrollBar::handle:vertical:hover {{ background: #B9B1A3; }}
+QScrollBar:horizontal {{ background: transparent; height: 10px; margin: 2px; }}
+QScrollBar::handle:horizontal {{ background: #CFC8BB; border-radius: 4px; min-width: 30px; }}
+QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
+QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
+
 QStatusBar {{ background: {RENK['baslik_zemin']}; color: {RENK['soluk']}; }}
 QMessageBox {{ background: white; }}
 QToolTip {{ background: {RENK['yan']}; color: white; border: none; padding: 4px; }}

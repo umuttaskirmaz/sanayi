@@ -3,6 +3,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from gui.alanlar import USTA_ALANLARI
+from gui.cizim import DisliZemin, YuklemeKatmani
 from gui.ortak import Kart, logo, Tablo, al, bilgi, dugme, dugme_satiri, etiket, form_ac, guvenli
 from gui.stil import RENK
 
@@ -14,7 +15,9 @@ class GirisPenceresi(QWidget):
         self.servis = uygulama.servis
         self.setWindowTitle("Sanayi Esnaf Sistemi — Giriş")
         self.setObjectName("zemin")
-        self.resize(1100, 680)
+        self.resize(1260, 780)
+        self.setMinimumSize(980, 620)
+        self._yukleme = None
 
         duzen = QHBoxLayout(self)
         duzen.setContentsMargins(0, 0, 0, 0)
@@ -24,13 +27,13 @@ class GirisPenceresi(QWidget):
         self.yenile()
 
     def _sol_panel(self):
-        panel = QFrame()
+        panel = DisliZemin(RENK["yan"])
         panel.setObjectName("yanMenu")
-        panel.setFixedWidth(380)
+        panel.setFixedWidth(400)
         duzen = QVBoxLayout(panel)
-        duzen.setContentsMargins(40, 40, 40, 40)
+        duzen.setContentsMargins(44, 40, 40, 40)
         duzen.addStretch()
-        duzen.addWidget(logo(64))
+        duzen.addWidget(logo(78, donsun=True))
         duzen.addSpacing(10)
         marka = QLabel("SANAYİ ESNAF\nSİSTEMİ")
         marka.setStyleSheet("font-size:24pt; font-weight:bold; color:white;")
@@ -46,7 +49,7 @@ class GirisPenceresi(QWidget):
             ("Hesabını bil", "Kim kime ne kadar borçlu, tek bakışta."),
         ]:
             madde = QFrame()
-            madde.setStyleSheet(f"border-left:3px solid {RENK['vurgu']};")
+            madde.setStyleSheet(f"border-left:3px solid {RENK['vurgu']}; background: transparent;")
             md = QVBoxLayout(madde)
             md.setContentsMargins(12, 2, 0, 2)
             md.setSpacing(0)
@@ -64,6 +67,8 @@ class GirisPenceresi(QWidget):
     def _sag_panel(self):
         duzen = QVBoxLayout()
         duzen.setContentsMargins(46, 40, 46, 40)
+        ust = etiket("HOŞ GELDİN", "detayUst")
+        duzen.addWidget(ust)
         duzen.addWidget(etiket("Dükkânını seç", "baslik"))
         duzen.addWidget(etiket("Listeden dükkânını seçip giriş yap ya da sanayiye yeni dükkân ekle.",
                                "altBaslik"))
@@ -73,8 +78,10 @@ class GirisPenceresi(QWidget):
                             ("Uzmanlık", 140, "sol"), ("Konum", 0, "sol")])
         self.tablo.cift_tiklaninca(self._giris)
         kart.icerik.addWidget(self.tablo)
-        satir = dugme_satiri(dugme("+ Yeni dükkân kaydı", None, self._yeni))
-        satir.addWidget(dugme("Giriş yap  →", "vurgu", self._giris))
+        satir = dugme_satiri(dugme("Yeni dükkân kaydı", None, self._yeni, "arti"))
+        giris = dugme("Giriş yap  →", "vurgu", self._giris)
+        giris.setMinimumWidth(150)
+        satir.addWidget(giris)
         kart.icerik.addLayout(satir)
         duzen.addWidget(kart, 1)
         return duzen
@@ -92,7 +99,14 @@ class GirisPenceresi(QWidget):
         if usta is None:
             bilgi(self, "Dükkân seçilmedi", "Önce listeden bir dükkân seçin.")
             return
-        self.uyg.ana_goster(usta)
+        if self._yukleme is not None:
+            return
+        if not self.uyg.animasyonlu:
+            self.uyg.ana_goster(usta)
+            return
+        # giriş animasyonu: dönen motor, bitince ana pencere açılır
+        self._yukleme = YuklemeKatmani(self, f"{al(usta, 'dukkan_adi')} açılıyor",
+                                       lambda: self.uyg.ana_goster(usta))
 
     def _yeni(self):
         veri = form_ac(self, "Yeni dükkân kaydı", USTA_ALANLARI)
@@ -101,6 +115,11 @@ class GirisPenceresi(QWidget):
         basarili, _ = guvenli(self, self.servis.usta_ekle, **veri)
         if basarili:
             self.yenile()
+
+    def resizeEvent(self, olay):
+        super().resizeEvent(olay)
+        if self._yukleme is not None:
+            self._yukleme.setGeometry(self.rect())
 
     def keyPressEvent(self, olay):
         if olay.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
