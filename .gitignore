@@ -5,3 +5,7 @@ __pycache__/
 .idea/
 # .db dosyası depoya konmaz, yalnızca teslim zip'ine konur (yönerge Ek A.7)
 *.db
+
+# Teslim zip ve uyelerin yukleme paketleri depoya girmez
+teslim/
+*.zip

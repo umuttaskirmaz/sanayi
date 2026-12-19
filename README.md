@@ -84,7 +84,7 @@ Veri tabanını sıfırlamak için `kod/sanayi.db` dosyasını silmeniz yeterlid
 
 Kalıtım: `Kayit → Usta, Parca, Ilan, Mesaj, Talep, HesapHareketi`,
 `Talep → OduncTalebi, SatisTalebi`, `HesapHareketi → BorcKaydi, OdemeKaydi`.
-Ayrıntılı UML: `sinif_diyagrami.png`.
+Ayrıntılı UML: `sinif_diyagrami.pdf` (aynısı `sinif_diyagrami.png`).
 
 ## Veri tabanı
 
@@ -113,9 +113,10 @@ kod/
     stil.py             renkler ve QSS
     sayfalar/           panel, stok, ag, talepler, mesajlar, hesaplar, pano, ustalar
 veritabani.sql          CREATE TABLE, örnek INSERT, temel sorgular
-sinif_diyagrami.png     UML sınıf diyagramı
+sinif_diyagrami.pdf     UML sınıf diyagramı (PNG kopyası: sinif_diyagrami.png)
 ekran_goruntuleri.pdf   her ekranın görüntüsü ve açıklaması
-sunum.pdf               ders sunumu
+sunum.pdf               ders sunumu (teslim zip'inde düzenlenebilir sunum.pptx de var)
+commit_gecmisi.pdf      GitHub Commits ve Insights → Contributors sayfaları
 ARAYUZ_SOZLESMESI.md    arayüzün çağırdığı servis metotları
 ```
 
@@ -128,7 +129,7 @@ Ders sorumlusunun izniyle yapay zekâ kullanılmıştır.
 | Claude (Anthropic) | **Arayüz:** `kod/gui/` altındaki tüm dosyalar (PyQt6 pencereleri, sayfalar, formlar, detay pencereleri, stil, açılış ve motor animasyonları, logo ve ikon çizimleri). |
 | Claude (Anthropic) | **Back end:** `veritabani.py`, `kayit.py`, `usta.py`, `parca.py`, `ilan.py`, `mesaj.py`, `talep.py`, `hesap.py`, `servis.py`, `main.py` (sınıflar, kalıtım, doğrulama, iş kuralları). |
 | Claude (Anthropic) | **Veri tabanı:** tablo tasarımı, kısıtlar, örnek veri ve `veritabani.sql`. |
-| Claude (Anthropic) | **Dokümantasyon:** README, `ARAYUZ_SOZLESMESI.md`, `sinif_diyagrami.png`, `ekran_goruntuleri.pdf`, `sunum.pdf`. |
+| Claude (Anthropic) | **Dokümantasyon:** README, `ARAYUZ_SOZLESMESI.md`, `sinif_diyagrami.pdf`, `ekran_goruntuleri.pdf`, `sunum.pdf` / `sunum.pptx`; `commit_gecmisi.pdf` GitHub sayfalarının PDF'e basılmasıyla oluşturuldu. |
 
 Grup üyeleri üretilen kodu satır satır inceleyip çalıştırarak test etmiş, sorumlu oldukları
 sınıfları kendi GitHub hesaplarından yüklemiştir. Her üye kendi sınıflarını sunumda
