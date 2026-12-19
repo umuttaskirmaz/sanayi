@@ -151,7 +151,7 @@ class IntroPenceresi(QWidget):
         p.drawText(QRectF(0, H - 60, W, 22), Qt.AlignmentFlag.AlignHCenter,
                    f"{mesaj}{'.' * (int(t * 3) % 4)}")
         p.drawText(QRectF(24, H - 34, W - 48, 20), Qt.AlignmentFlag.AlignLeft,
-                   "MBP 207 · Grup G35")
+                   "MBP 207 · Grup G07")
         p.drawText(QRectF(24, H - 34, W - 48, 20), Qt.AlignmentFlag.AlignRight,
                    "Geçmek için tıkla")
 

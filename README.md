@@ -1,6 +1,6 @@
 # Sanayi Esnaf Sistemi
 
-MBP 207 Görsel Programlama · Dönem Sonu Projesi · **Grup G35**
+MBP 207 Görsel Programlama · Dönem Sonu Projesi · **Grup G07**
 
 Sanayi sitesindeki dükkânların stoklarını ortak aramaya açan; parça ayırtma, mesajlaşma ve
 esnaf arası hesap takibi sunan masaüstü uygulaması.
@@ -10,7 +10,7 @@ esnaf arası hesap takibi sunan masaüstü uygulaması.
 | Üye | Öğrenci no | GitHub kullanıcı adı | Sorumlu olduğu sınıflar / dosyalar |
 |---|---|---|---|
 | Umut Kadir Taşkırmaz | 20242425043 | [umuttaskirmaz](https://github.com/umuttaskirmaz) | `VeriTabani` (veritabani.py), `Kayit` (kayit.py), `HesapHareketi` + `BorcKaydi` + `OdemeKaydi` + `CariHesap` (hesap.py), PyQt6 arayüzü (`gui/`), `main.py` |
-| Ahmet Lezgi Özkaya | 20242425056 | _eklenecek_ | `Usta` (usta.py), `Parca` (parca.py), `Ilan` (ilan.py), `Mesaj` + `Konusma` (mesaj.py) |
+| Ahmet Lezgi Özkaya | 20242425056 | [LLOYD4454](https://github.com/LLOYD4454) | `Usta` (usta.py), `Parca` (parca.py), `Ilan` (ilan.py), `Mesaj` + `Konusma` (mesaj.py) |
 | Esat Seyhan Tüzer | 20242425045 | [EsatSeyhanTuzer](https://github.com/EsatSeyhanTuzer) | `Talep` + `OduncTalebi` + `SatisTalebi` (talep.py), `SanayiServisi` (servis.py) |
 
 **GitHub deposu:** https://github.com/umuttaskirmaz/sanayi
