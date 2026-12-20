@@ -122,7 +122,16 @@ ARAYUZ_SOZLESMESI.md    arayüzün çağırdığı servis metotları
 
 ## Yapay Zekâ Kullanım Beyanı
 
-Ders sorumlusunun izniyle yapay zekâ kullanılmıştır.
+Ders sorumlusunun izniyle yapay zekâ kullanılmıştır. Çalışma şu sırayla yürüdü:
+
+1. **Önce kendi kalıplarımız:** Proje fikrini, ekranları, sınıfların ve tabloların ilk
+   kalıplarını (hangi sınıfların olacağı, alanları, aralarındaki ilişkiler) grup olarak
+   kendimiz çıkardık ve bu kalıpları doldurmaya başladık.
+2. **Sonra YZ desteği:** Ders sorumlusu back end kuralını esnetip yapay zekânın aşırıya
+   kaçmadan kullanılabileceğini söyledikten sonra Claude'dan destek aldık. Hangi iş ve
+   dosyalarda kullanıldığı aşağıdaki tabloda yazılıdır.
+3. **Öğrenerek ilerleme:** Claude kodu yazarken ve düzeltirken her adımın ne işe yaradığını
+   açıkladı; çalışmayı birlikte, öğrenerek yürüttük.
 
 | Araç | Kullanıldığı iş / dosyalar |
 |---|---|
@@ -132,5 +141,6 @@ Ders sorumlusunun izniyle yapay zekâ kullanılmıştır.
 | Claude (Anthropic) | **Dokümantasyon:** README, `ARAYUZ_SOZLESMESI.md`, `sinif_diyagrami.pdf`, `ekran_goruntuleri.pdf`, `sunum.pdf` / `sunum.pptx`; `commit_gecmisi.pdf` GitHub sayfalarının PDF'e basılmasıyla oluşturuldu. |
 
 Grup üyeleri üretilen kodu satır satır inceleyip çalıştırarak test etmiş, sorumlu oldukları
-sınıfları kendi GitHub hesaplarından yüklemiştir. Her üye kendi sınıflarını sunumda
+sınıfları kendi GitHub hesaplarından yüklemiştir (Ahmet ve Esat dosyalarını GitHub sitesinden
+yükledi; ana dizine düşen dosyalar sonradan `kod/` klasörüne taşındı). Her üye kendi sınıflarını sunumda
 açıklayabilecek şekilde çalışmıştır.
